@@ -9,6 +9,7 @@ from taskflow_telegram_importer.errors import ImporterError
 from taskflow_telegram_importer.imports import ImportService
 from taskflow_telegram_importer.sessions import FileState, ImportMode, SessionState
 
+from .buttons import webview_button
 from .messages import operator_error_message
 from .metadata import extract_video_metadata
 from .rendering import RenderedStatus, render_session
@@ -49,7 +50,9 @@ class TelegramHandlers:
             await self._client.send_message(
                 chat_id,
                 "Apri TaskFlow dal telefono.",
-                buttons=[[Button.url("Apri TaskFlow WebUI", self._taskflow_webui_url)]],
+                buttons=[[
+                    webview_button("Apri TaskFlow WebUI", self._taskflow_webui_url)
+                ]],
             )
             return
 
@@ -277,7 +280,7 @@ class TelegramHandlers:
                 if session.mode is ImportMode.MANUAL:
                     buttons = [
                         [
-                            Button.url(
+                            webview_button(
                                 "Apri WebUI TaskFlow", self._taskflow_webui_url
                             )
                         ]

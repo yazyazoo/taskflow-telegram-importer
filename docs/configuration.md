@@ -23,7 +23,9 @@ The repository example uses two active transfers and a 10-second refresh.
 `taskflow.webui_url` is the HTTPS address opened by the Telegram `/taskflow`
 command and by the `Apri WebUI TaskFlow` button shown after a manual
 publication completes. Authentication remains inside the normal TaskFlow
-WebUI login; the importer never appends the access token to the URL.
+WebUI login; the importer never appends the access token to the URL. The bot
+opens this address as a Telegram WebView, where the mobile wrapper retains the
+token in its own local storage after the first login.
 
 `taskflow.api_base_url` and `api_token` authorize the Quick Workflow branch.
 `filesystem_integration_code` identifies the integration refreshed after gate

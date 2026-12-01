@@ -5,6 +5,7 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
+from telethon.tl import types
 
 from taskflow_telegram_importer.errors import ImporterError
 from taskflow_telegram_importer.sessions import (
@@ -345,7 +346,8 @@ async def test_taskflow_command_opens_configured_mobile_webui() -> None:
     await handlers.handle_message(FakeEvent(text="/taskflow"))
 
     assert client.sent[0][1] == "Apri TaskFlow dal telefono."
-    assert client.sent[0][2]
+    button = client.sent[0][2][0][0]
+    assert isinstance(button.type, types.InlineButtonTypeWebView)
 
 
 @pytest.mark.asyncio
@@ -363,6 +365,7 @@ async def test_manual_published_notification_opens_taskflow_webui() -> None:
     assert client.sent[-1][1] == "Sessione abc123: pubblicazione completata."
     button = client.sent[-1][2][0][0]
     assert button.text == "Apri WebUI TaskFlow"
+    assert isinstance(button.type, types.InlineButtonTypeWebView)
     assert button.type.url == "https://taskflow.redprimrose.mov/ui/telegram-ui/"
 
 

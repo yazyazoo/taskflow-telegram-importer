@@ -61,7 +61,25 @@ taskflow-ui { display: block; width: 100%; min-width: 0; }
 @media (max-width: 640px) {
   :host { width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; }
   .app-shell, .layout, main, main > *, section, fieldset, .panel, .metric,
-  .form-panel, .run-list, .run-heading, .task-progress { min-width: 0; max-width: 100%; }
+  .form-panel, .run-list, .run-heading, .task-progress, .task-run, details,
+  details > *, .section-heading > div, .run-heading > div, ul, li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .panel, .task-run { width: 100%; overflow-x: hidden; }
+  h2, h3, h4, p, strong, small, summary, li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  pre {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 
   .topbar {
     min-height: 52px;

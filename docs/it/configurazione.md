@@ -21,6 +21,9 @@ hardcoded nei sorgenti. L'estrazione 7z non è ancora implementata.
 `filesystem_integration_code` indica quale integrazione riconciliare dopo la
 pubblicazione. `taskflow.webui_url` alimenta il comando `/taskflow` e il
 pulsante `Apri WebUI TaskFlow` mostrato al termine della pubblicazione manuale.
+Il bot apre questo indirizzo nella WebView interna di Telegram; dopo il primo
+accesso, il wrapper mobile conserva il token nel proprio storage locale senza
+aggiungerlo all'URL.
 `tmdb.api_key` è la chiave usata direttamente dal bot per la
 ricerca. Lingua, numero massimo di risultati, timeout e polling sono nel config.
 `episode_patterns` normalizza i token delle serie, per esempio `1x10` in
