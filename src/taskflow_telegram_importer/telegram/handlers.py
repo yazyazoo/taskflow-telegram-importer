@@ -7,7 +7,7 @@ from telethon import Button
 
 from taskflow_telegram_importer.errors import ImporterError
 from taskflow_telegram_importer.imports import ImportService
-from taskflow_telegram_importer.sessions import FileState, SessionState
+from taskflow_telegram_importer.sessions import FileState, ImportMode, SessionState
 
 from .messages import operator_error_message
 from .metadata import extract_video_metadata
@@ -177,6 +177,11 @@ class TelegramHandlers:
     async def session_changed(self, session) -> None:
         current = self._status_messages.get(session.session_id)
         if current is None:
+            if (
+                session.state is SessionState.PUBLISHED
+                and session.mode is ImportMode.MANUAL
+            ):
+                await self._notify_terminal_state(session)
             return
         rendered = render_session(session, refresh_seconds=self._refresh_seconds)
         await self._client.edit_message(
@@ -256,6 +261,7 @@ class TelegramHandlers:
             self._status_messages[session.session_id] = (chat_id, int(sent.id))
 
     async def _notify_terminal_state(self, session) -> None:
+        buttons = None
         failed = tuple(
             item.message_id for item in session.files if item.state is FileState.FAILED
         )
@@ -268,6 +274,14 @@ class TelegramHandlers:
                 )
             else:
                 message = f"Sessione {session.session_id}: pubblicazione completata."
+                if session.mode is ImportMode.MANUAL:
+                    buttons = [
+                        [
+                            Button.url(
+                                "Apri WebUI TaskFlow", self._taskflow_webui_url
+                            )
+                        ]
+                    ]
         elif failed:
             key = (session.session_id, "failed:" + ",".join(map(str, failed)))
             message = f"Sessione {session.session_id}: uno o piu download sono falliti."
@@ -276,7 +290,7 @@ class TelegramHandlers:
         if key in self._terminal_notifications:
             return
         self._terminal_notifications.add(key)
-        await self._client.send_message(session.chat_id, message)
+        await self._client.send_message(session.chat_id, message, buttons=buttons)
 
     def _authorized(self, event) -> bool:
         return bool(

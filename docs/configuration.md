@@ -16,13 +16,14 @@ MTProto transfers globally; additional files remain queued.
 `allowed_user_ids` contains the numeric IDs of authorized operators. Only their
 private chats are accepted.
 
-The repository example uses two active transfers and a 30-second refresh.
+The repository example uses two active transfers and a 10-second refresh.
 
 ## TaskFlow
 
 `taskflow.webui_url` is the HTTPS address opened by the Telegram `/taskflow`
-command. Authentication remains inside the normal TaskFlow WebUI login; the
-importer never appends the access token to the URL.
+command and by the `Apri WebUI TaskFlow` button shown after a manual
+publication completes. Authentication remains inside the normal TaskFlow
+WebUI login; the importer never appends the access token to the URL.
 
 `taskflow.api_base_url` and `api_token` authorize the Quick Workflow branch.
 `filesystem_integration_code` identifies the integration refreshed after gate

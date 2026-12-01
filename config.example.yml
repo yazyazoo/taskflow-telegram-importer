@@ -3,7 +3,7 @@ telegram:
   api_hash: "replace-with-telegram-api-hash"
   bot_token: "replace-with-botfather-token"
   session_path: "/mnt/shared/customprograms/taskflow-telegram-importer/state/importer"
-  progress_refresh_seconds: 30
+  progress_refresh_seconds: 10
   max_concurrent_downloads: 2
   allowed_user_ids: []
 

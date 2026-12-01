@@ -349,6 +349,40 @@ async def test_taskflow_command_opens_configured_mobile_webui() -> None:
 
 
 @pytest.mark.asyncio
+async def test_manual_published_notification_opens_taskflow_webui() -> None:
+    handlers, service, client = _handlers()
+    published = replace(
+        service.session,
+        state=SessionState.PUBLISHED,
+        mode=ImportMode.MANUAL,
+    )
+    handlers._status_messages[published.session_id] = (20, 700)
+
+    await service.listeners[0](published)
+
+    assert client.sent[-1][1] == "Sessione abc123: pubblicazione completata."
+    button = client.sent[-1][2][0][0]
+    assert button.text == "Apri WebUI TaskFlow"
+    assert button.type.url == "https://taskflow.redprimrose.mov/ui/telegram-ui/"
+
+
+@pytest.mark.asyncio
+async def test_manual_published_notification_survives_lost_status_after_restart() -> None:
+    handlers, service, client = _handlers()
+    published = replace(
+        service.session,
+        state=SessionState.PUBLISHED,
+        mode=ImportMode.MANUAL,
+    )
+
+    await service.listeners[0](published)
+
+    assert client.sent[-1][1] == "Sessione abc123: pubblicazione completata."
+    button = client.sent[-1][2][0][0]
+    assert button.text == "Apri WebUI TaskFlow"
+
+
+@pytest.mark.asyncio
 async def test_quick_branch_asks_kind_then_searches_tmdb_without_downloading() -> None:
     handlers, service, client = _handlers()
     service.session = replace(service.session, state=SessionState.SEALED)
