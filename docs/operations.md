@@ -5,7 +5,8 @@ download starts while the session is collecting. Press
 `Ho finito di inoltrare · N file`, then select one branch:
 
 - `Finalizza con WebUI TaskFlow` downloads and publishes the files; the
-  operator completes workflow creation in the existing mobile WebUI;
+  operator completes workflow creation in TaskFlow's canonical responsive
+  WebUI;
 - `Quick Workflow` asks for media kind, title/year, TMDB candidate, TaskFlow
   preset and optional cleanup/sub-ita overrides before downloads start.
 

@@ -340,7 +340,7 @@ async def test_metadata_edit_creates_new_sequential_status_panel() -> None:
 
 
 @pytest.mark.asyncio
-async def test_taskflow_command_opens_configured_mobile_webui() -> None:
+async def test_taskflow_command_opens_configured_taskflow_webui() -> None:
     handlers, _, client = _handlers()
 
     await handlers.handle_message(FakeEvent(text="/taskflow"))
