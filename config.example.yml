@@ -8,7 +8,7 @@ telegram:
   allowed_user_ids: []
 
 taskflow:
-  webui_url: "https://taskflow.example.com/ui/telegram-ui/"
+  webui_url: "https://taskflow.example.com/ui/"
   api_base_url: "https://taskflow.example.com/api/v1"
   api_token: "replace-with-taskflow-admin-token"
   filesystem_integration_code: "local-media"

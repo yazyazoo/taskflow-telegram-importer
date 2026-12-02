@@ -203,7 +203,7 @@ def _handlers(service=None):
             client,
             (10,),
             (".mkv",),
-            taskflow_webui_url="https://taskflow.redprimrose.mov/ui/telegram-ui/",
+            taskflow_webui_url="https://taskflow.redprimrose.mov/ui/",
             refresh_seconds=30,
         ),
         service,
@@ -281,7 +281,7 @@ async def test_concurrent_files_share_one_status_message() -> None:
         client,
         (10,),
         (".mkv",),
-        taskflow_webui_url="https://taskflow.redprimrose.mov/ui/telegram-ui/",
+        taskflow_webui_url="https://taskflow.redprimrose.mov/ui/",
         refresh_seconds=30,
     )
 
@@ -366,7 +366,7 @@ async def test_manual_published_notification_opens_taskflow_webui() -> None:
     button = client.sent[-1][2][0][0]
     assert button.text == "Apri WebUI TaskFlow"
     assert isinstance(button.type, types.InlineButtonTypeWebView)
-    assert button.type.url == "https://taskflow.redprimrose.mov/ui/telegram-ui/"
+    assert button.type.url == "https://taskflow.redprimrose.mov/ui/"
 
 
 @pytest.mark.asyncio
