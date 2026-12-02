@@ -26,6 +26,9 @@ publication completes. Authentication remains inside the normal TaskFlow
 WebUI login; the importer never appends the access token to the URL. The bot
 opens the canonical responsive TaskFlow WebUI as a Telegram WebView. TaskFlow
 retains the token in that browser's local storage after the first login.
+At startup the importer also registers `Apri TaskFlow` as Telegram's permanent
+bot menu button using the same URL. The `/taskflow` command remains available
+as a fallback.
 
 `taskflow.api_base_url` and `api_token` authorize the Quick Workflow branch.
 `filesystem_integration_code` identifies the integration refreshed after gate

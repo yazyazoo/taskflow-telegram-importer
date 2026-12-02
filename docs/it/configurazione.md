@@ -24,6 +24,9 @@ pulsante `Apri WebUI TaskFlow` mostrato al termine della pubblicazione manuale.
 Il bot apre la WebUI responsive ufficiale di TaskFlow nella WebView interna di
 Telegram. Dopo il primo accesso, TaskFlow conserva il token nello storage locale
 di quel browser senza aggiungerlo all'URL.
+All'avvio l'importer registra inoltre `Apri TaskFlow` come pulsante permanente
+del menu Telegram usando lo stesso URL. Il comando `/taskflow` rimane disponibile
+come alternativa.
 `tmdb.api_key` è la chiave usata direttamente dal bot per la
 ricerca. Lingua, numero massimo di risultati, timeout e polling sono nel config.
 `episode_patterns` normalizza i token delle serie, per esempio `1x10` in

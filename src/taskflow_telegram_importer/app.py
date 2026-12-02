@@ -142,6 +142,7 @@ def compose(project_root: Path) -> Runtime:
             handlers,
             bot_token=telegram.bot_token,
             session_path=telegram.session_path,
+            taskflow_webui_url=settings.taskflow.webui_url,
         )
         return Runtime(
             gateway,
